@@ -90,5 +90,55 @@ function generatePassword(length = 16) {
 
   return password;
 }
+// ===== MENU =====
+async function menu(vaultData, key, salt) {
+  console.log("\n=== Menu ===");
+  console.log("1. Add credential");
+  console.log("2. View credentials");
+  console.log("3. Generate password");
+  console.log("4. Exit");
+
+  const choice = await ask("Choose: ");
+
+  if (choice === "1") {
+    const site = await ask("Site: ");
+    const username = await ask("Username: ");
+    const password = await ask("Password: ");
+
+    vaultData.push({ site, username, password });
+
+    saveVault(vaultData, key, salt);
+
+    console.log("Saved.");
+    return menu(vaultData, key, salt);
+  }
+
+  if (choice === "2") {
+    console.log("\nStored credentials:");
+    console.log(vaultData);
+
+    return menu(vaultData, key, salt);
+  }
+
+  if (choice === "3") {
+    const lengthInput = await ask("Password length (default 16): ");
+    const length = parseInt(lengthInput) || 16;
+
+    const newPassword = generatePassword(length);
+
+    console.log("Generated password:", newPassword);
+
+    return menu(vaultData, key, salt);
+  }
+
+  if (choice === "4") {
+    console.log("Goodbye");
+    rl.close();
+    return;
+  }
+
+  console.log("Invalid choice");
+  return menu(vaultData, key, salt);
+}
 
 start();
