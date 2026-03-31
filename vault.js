@@ -20,3 +20,5 @@ function saveVault(data, key, salt) {
 
   fs.writeFileSync(FILE, JSON.stringify(vault, null, 2));
 }
+
+module.exports = { loadDecryptedVault, saveVault, FILE };
