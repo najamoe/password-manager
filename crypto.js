@@ -8,7 +8,6 @@ function deriveKey(password, salt) {
   return crypto.pbkdf2Sync(password, salt, 100000, 32, "sha256");
 }
 
-
 function encrypt(data, key) {
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
@@ -39,3 +38,5 @@ function decrypt(encryptedData, key) {
 
   return decrypted.toString("utf8");
 }
+
+module.exports = { generateSalt, deriveKey, encrypt, decrypt };
