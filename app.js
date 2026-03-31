@@ -13,6 +13,30 @@ function ask(question) {
   return new Promise((resolve) => rl.question(question, resolve));
 }
 
+
+// ===== SETUP =====
+async function setup() {
+  console.log("=== First Time Setup ===");
+
+  const password = await ask("Create master password: ");
+
+  const salt = generateSalt();
+  const key = deriveKey(password, salt);
+
+  const emptyVault = JSON.stringify([]);
+  const encryptedVault = encrypt(emptyVault, key);
+
+  const vault = {
+    salt: salt.toString("hex"),
+    ...encryptedVault,
+  };
+
+  fs.writeFileSync(FILE, JSON.stringify(vault, null, 2));
+
+  console.log("Vault created securely.");
+  return key;
+}
+
 // ===== START =====
 async function start() {
   let key;
