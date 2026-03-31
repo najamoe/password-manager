@@ -9,7 +9,6 @@ function deriveKey(password, salt) {
 }
 
 
-
 function encrypt(data, key) {
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
@@ -26,4 +25,17 @@ function encrypt(data, key) {
     authTag: authTag.toString("hex"),
     data: encrypted.toString("hex"),
   };
+}
+
+function decrypt(encryptedData, key) {
+  const iv = Buffer.from(encryptedData.iv, "hex");
+  const authTag = Buffer.from(encryptedData.authTag, "hex");
+  const data = Buffer.from(encryptedData.data, "hex");
+
+  const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+  decipher.setAuthTag(authTag);
+
+  const decrypted = Buffer.concat([decipher.update(data), decipher.final()]);
+
+  return decrypted.toString("utf8");
 }
