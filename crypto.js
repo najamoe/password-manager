@@ -7,3 +7,23 @@ function generateSalt() {
 function deriveKey(password, salt) {
   return crypto.pbkdf2Sync(password, salt, 100000, 32, "sha256");
 }
+
+
+
+function encrypt(data, key) {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+
+  const encrypted = Buffer.concat([
+    cipher.update(data, "utf8"),
+    cipher.final(),
+  ]);
+
+  const authTag = cipher.getAuthTag();
+
+  return {
+    iv: iv.toString("hex"),
+    authTag: authTag.toString("hex"),
+    data: encrypted.toString("hex"),
+  };
+}
