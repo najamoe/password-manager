@@ -60,4 +60,22 @@ async function start() {
   await menu(vaultData, key, salt);
 }
 
+// ===== LOGIN =====
+async function login() {
+  const vault = JSON.parse(fs.readFileSync(FILE));
+
+  const password = await ask("Enter master password: ");
+  const salt = Buffer.from(vault.salt, "hex");
+  const key = deriveKey(password, salt);
+
+  try {
+    decrypt(vault, key);
+    console.log("Login successful.");
+    return key;
+  } catch {
+    console.log("Wrong password.");
+    process.exit(1);
+  }
+}
+
 start();
