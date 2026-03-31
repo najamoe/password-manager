@@ -9,7 +9,20 @@ Technologies
 - Crypto module
 - AES-256-GCM for encryption
 - PBKDF2 for key derivation
+
+## **Project structure**
+
+```bash
+├── app.js
+├── crypto.js
+├── vault.js
+├── README.md
+├── vault.json
+└── package.json
+```
 ---
+
+
 
 ## **Design**
 >### **Encryption with AES**
